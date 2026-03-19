@@ -1,0 +1,81 @@
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Colours */
+  --color-cover:        #0d1b2a;
+  --color-page:         #1a2744;
+  --color-spine:        #0a1628;
+  --color-border:       rgba(200, 169, 110, 0.18);
+  --color-ink-primary:  #e8dcc8;
+  --color-ink-muted:    #9ea8bc;
+  --color-ink-accent:   #c8a96e;
+  --color-ink-green:    #5a9e7a;
+  --color-ink-red:      #c0606a;
+  --color-overlay:      rgba(13, 27, 42, 0.75);
+
+  /* Fonts */
+  --font-handwriting: 'Caveat', cursive;
+  --font-serif:       'Lora', serif;
+  --font-mono:        'Courier Prime', monospace;
+
+  /* Sizing */
+  --radius-sm:    6px;
+  --radius-md:    12px;
+  --radius-lg:    20px;
+  --tab-height:   60px;
+  --header-h:     56px;
+  --page-pad:     18px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-med:  300ms ease;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-handwriting);
+  font-size: 16px;
+  color: var(--color-ink-primary);
+  background: var(--color-cover);
+  overscroll-behavior: none;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: inherit; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ── Typography ────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-handwriting);
+  color: var(--color-ink-accent);
+  font-weight: 600;
+  line-height: 1.2;
+}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+
+p { line-height: 1.6; }
+
+.mono { font-family: var(--font-mono); }
+.serif { font-family: var(--font-serif); }
+.muted { color: var(--color-ink-muted); }
+.accent { color: var(--color-ink-accent); }
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+
+/* ── Focus ─────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--color-ink-accent); outline-offset: 2px; }

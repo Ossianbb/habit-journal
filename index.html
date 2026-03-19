@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+  <title>My Habit Journal</title>
+
+  <!-- PWA / iOS meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Journal" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0d1b2a" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" href="/icons/icon-192.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Lora:ital,wght@0,400;1,400&family=Courier+Prime&display=swap" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/journal.css" />
+  <link rel="stylesheet" href="/css/charts.css" />
+
+  <!-- Import map: Supabase JS via CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    }
+  }
+  </script>
+
+  <!-- Chart.js UMD — loaded before app modules -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="no-session">
+
+  <!-- Loading overlay (removed after boot) -->
+  <div id="loading-overlay">
+    <div style="text-align:center;">
+      <div style="font-size:2.8rem;margin-bottom:10px;">📓</div>
+      <div style="
+        width:36px;height:36px;border-radius:50%;margin:0 auto;
+        border:3px solid rgba(200,169,110,0.2);
+        border-top-color:#c8a96e;
+        animation:spin 700ms linear infinite;
+      "></div>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="app">
+
+    <!-- Top header (hidden on login screen) -->
+    <header id="app-header">
+      <span class="header-title">📓 Journal</span>
+      <button class="header-action" id="btn-habits" aria-label="Manage habits">⚙</button>
+      <button class="header-action" id="btn-sign-out" aria-label="Sign out" title="Sign out">↪</button>
+    </header>
+
+    <!-- Page area — views render here -->
+    <main id="page-area" role="main"></main>
+
+    <!-- Bottom tab bar (hidden on login screen) -->
+    <nav id="tab-bar" aria-label="Main navigation">
+      <button class="tab-item" data-tab="#/day" aria-label="Today">
+        <span class="tab-icon">✏️</span>
+        <span>Today</span>
+      </button>
+      <button class="tab-item" data-tab="#/monthly" aria-label="Month view">
+        <span class="tab-icon">📅</span>
+        <span>Month</span>
+      </button>
+      <button class="tab-item" data-tab="#/goals" aria-label="Goals">
+        <span class="tab-icon">🎯</span>
+        <span>Goals</span>
+      </button>
+      <button class="tab-item" data-tab="#/charts" aria-label="Analytics">
+        <span class="tab-icon">📊</span>
+        <span>Charts</span>
+      </button>
+    </nav>
+
+  </div><!-- /#app -->
+
+  <!-- Keyframe for spinner (also defined in loader.js, but needed for overlay) -->
+  <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
+  <!-- App entry point (ES module) -->
+  <script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

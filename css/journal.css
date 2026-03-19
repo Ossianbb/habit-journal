@@ -1,0 +1,289 @@
+/* ── Dot-Grid Paper ──────────────────────────────────────────── */
+.journal-page {
+  background-color: var(--color-page);
+  background-image: radial-gradient(circle, rgba(140,160,200,0.12) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* ── Notebook binding line (left edge) ───────────────────────── */
+.notebook-line {
+  border-left: 3px solid rgba(200,169,110,0.12);
+  padding-left: 14px;
+}
+
+/* ── Daily entry page ─────────────────────────────────────────── */
+.daily-page {
+  border-radius: var(--radius-lg);
+  padding: 22px var(--page-pad);
+  margin-bottom: 16px;
+  box-shadow:
+    0 1px 3px rgba(0,0,0,0.35),
+    inset 0 0 0 1px rgba(200,169,110,0.08);
+}
+
+.daily-date-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.daily-date-stamp::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ── Moment / highlight field ────────────────────────────────── */
+.moment-field textarea {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  min-height: 80px;
+  background: rgba(200,169,110,0.04);
+  border-left: 3px solid var(--color-ink-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding-left: 14px;
+}
+
+/* ── Tasks section ────────────────────────────────────────────── */
+.tasks-section { margin-bottom: 20px; }
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(140,160,200,0.06);
+}
+.task-row:last-child { border-bottom: none; }
+
+.task-row input[type="text"] {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 2px;
+  font-size: 1rem;
+  color: var(--color-ink-primary);
+  border-bottom: 1px dashed var(--color-border);
+}
+.task-row input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-ink-accent);
+  background: transparent;
+}
+.task-row input[type="text"].done-text {
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+}
+
+/* ── Health metrics grid ─────────────────────────────────────── */
+.health-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.health-metric {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: center;
+}
+.health-metric .metric-label {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+  display: block;
+  margin-bottom: 6px;
+}
+.health-metric input {
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--color-border);
+  border-radius: 0;
+  padding: 4px;
+  font-size: 1.3rem;
+  color: var(--color-ink-accent);
+  font-family: var(--font-mono);
+}
+.health-metric input:focus {
+  outline: none;
+  border-color: var(--color-ink-accent);
+  background: transparent;
+}
+
+/* ── Habit rows in daily view ─────────────────────────────────── */
+.daily-habits {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ── Monthly calendar ─────────────────────────────────────────── */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.calendar-month-title {
+  font-family: var(--font-handwriting);
+  font-size: 1.5rem;
+  color: var(--color-ink-accent);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day-label {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-muted);
+  padding-bottom: 4px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+  gap: 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cal-day:hover { background: rgba(200,169,110,0.08); }
+.cal-day:active { background: rgba(200,169,110,0.14); }
+
+.cal-day.empty { cursor: default; }
+.cal-day.empty:hover { background: transparent; }
+
+.cal-day.today {
+  border-color: var(--color-ink-accent);
+  background: rgba(200,169,110,0.06);
+}
+
+.cal-day .day-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-ink-primary);
+  line-height: 1;
+}
+
+.cal-day.today .day-num { color: var(--color-ink-accent); font-weight: 700; }
+.cal-day.other-month .day-num { color: var(--color-ink-muted); opacity: 0.4; }
+
+/* Completion ring dots */
+.cal-day .ring-dots {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 24px;
+}
+
+.ring-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--color-ink-muted);
+  opacity: 0.3;
+}
+.ring-dot.done { background: var(--color-ink-green); opacity: 1; }
+
+/* Completion ring (arc visual) */
+.cal-day .completion-arc {
+  position: absolute;
+  bottom: 2px;
+  width: 80%;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+.completion-arc-fill {
+  height: 100%;
+  background: var(--color-ink-green);
+  border-radius: 1.5px;
+  transition: width 400ms ease;
+}
+
+/* ── Goals page ──────────────────────────────────────────────── */
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.goal-num {
+  font-family: var(--font-handwriting);
+  font-size: 1.4rem;
+  color: var(--color-ink-accent);
+  opacity: 0.5;
+  flex-shrink: 0;
+  width: 22px;
+  padding-top: 6px;
+}
+
+.goal-item textarea {
+  flex: 1;
+  min-height: 54px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* ── Habits management page ──────────────────────────────────── */
+.habit-manage-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.habit-manage-row:last-child { border-bottom: none; }
+
+.habit-icon { font-size: 1.2rem; width: 28px; text-align: center; }
+
+.habit-name {
+  flex: 1;
+  font-size: 1rem;
+}
+
+.habit-retired {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 4px;
+}

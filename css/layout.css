@@ -1,0 +1,136 @@
+/* ── App Shell ─────────────────────────────────────────────── */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Top Header ────────────────────────────────────────────── */
+#app-header {
+  flex-shrink: 0;
+  height: var(--header-h);
+  background: var(--color-spine);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--page-pad);
+  gap: 12px;
+  padding-top: env(safe-area-inset-top);
+  position: relative;
+  z-index: 10;
+}
+
+#app-header .header-title {
+  flex: 1;
+  font-size: 1.3rem;
+  font-family: var(--font-handwriting);
+  color: var(--color-ink-accent);
+  font-weight: 600;
+}
+
+#app-header .header-action {
+  color: var(--color-ink-muted);
+  font-size: 1.4rem;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+#app-header .header-action:hover,
+#app-header .header-action:active { color: var(--color-ink-accent); }
+
+/* ── Page Area ─────────────────────────────────────────────── */
+#page-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+.view-container {
+  min-height: 100%;
+  padding: var(--page-pad);
+  padding-bottom: calc(var(--page-pad) + 8px);
+}
+
+/* ── Bottom Tab Bar ────────────────────────────────────────── */
+#tab-bar {
+  flex-shrink: 0;
+  height: calc(var(--tab-height) + env(safe-area-inset-bottom));
+  background: var(--color-spine);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: stretch;
+  padding-bottom: env(safe-area-inset-bottom);
+  position: relative;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--color-ink-muted);
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 4px;
+  border-radius: 0;
+  transition: color var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab-item .tab-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.tab-item:hover,
+.tab-item.active {
+  color: var(--color-ink-accent);
+}
+
+.tab-item.active .tab-icon {
+  transform: scale(1.15);
+}
+
+/* ── Hidden when no session ─────────────────────────────────── */
+body.no-session #app-header,
+body.no-session #tab-bar { display: none; }
+
+body.no-session #page-area {
+  height: 100%;
+}
+
+/* ── Page transitions ───────────────────────────────────────── */
+.view-enter {
+  animation: fadeIn 200ms ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Loading overlay ────────────────────────────────────────── */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-cover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  transition: opacity 300ms ease;
+}
+#loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
